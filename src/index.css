@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #240914;
+    color: #fff6f7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--particle-opacity, 0.72);
+  }
+  85% {
+    opacity: var(--particle-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 28px), -112vh, 0) rotate(var(--spin, 320deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes fallDown {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--particle-opacity, 0.9);
+  }
+  90% {
+    opacity: var(--particle-opacity, 0.9);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 40px), 112vh, 0) rotate(var(--spin, 540deg)) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes celebrationPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) translate3d(0, 12px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes softHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+.animate-float-up {
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-fall-down {
+  animation-name: fallDown;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-celebration-pop {
+  animation: celebrationPop 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-soft-heartbeat {
+  animation: softHeartbeat 2.4s ease-in-out infinite;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-up,
+  .animate-fall-down,
+  .animate-soft-heartbeat {
+    animation: none !important;
+    opacity: 0.25;
+  }
+
+  .animate-card-reveal,
+  .animate-celebration-pop {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}

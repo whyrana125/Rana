@@ -1,0 +1,8 @@
+{
+  "name": "Remix For My Shahzadi Jan",
+  "description": "A romantic interactive proposal card with floating hearts, a playful escaping No button, and a joyous Yes celebration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
